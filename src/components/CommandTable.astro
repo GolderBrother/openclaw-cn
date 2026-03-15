@@ -1,0 +1,44 @@
+---
+/**
+ * CommandTable.astro
+ * 命令速查表组件，用于 CLI 命令大全和斜杠命令大全
+ */
+interface Command {
+  cmd: string
+  desc: string
+  flags?: string[]
+  example?: string
+}
+
+interface Props {
+  commands: Command[]
+  caption?: string
+}
+
+const { commands, caption } = Astro.props
+---
+
+<div class="not-content">
+  <table class="command-table">
+    {caption && <caption style="text-align:left;margin-bottom:0.5rem;font-weight:600;">{caption}</caption>}
+    <thead>
+      <tr>
+        <th style="width:30%">命令</th>
+        <th style="width:40%">说明</th>
+        <th style="width:30%">参数 / 示例</th>
+      </tr>
+    </thead>
+    <tbody>
+      {commands.map((item) => (
+        <tr>
+          <td><code>{item.cmd}</code></td>
+          <td>{item.desc}</td>
+          <td>
+            {item.flags && item.flags.map((f) => <code style="margin-right:4px">{f}</code>)}
+            {item.example && <div style="margin-top:4px;color:var(--sl-color-gray-3);font-size:0.8rem">{item.example}</div>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

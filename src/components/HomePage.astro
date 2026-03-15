@@ -1,0 +1,418 @@
+---
+/**
+ * HomePage.astro
+ * 自定义首页组件 — 精确还原 OpenClaw 官方首页风格
+ */
+---
+
+<div class="oc-home">
+  <!-- 红色光晕背景 -->
+  <div class="oc-home__glow"></div>
+
+  <!-- Hero 区域 -->
+  <section class="oc-hero">
+    <!-- Logo / 吉祥物 — 使用官方 pixel-lobster -->
+    <div class="oc-hero__mascot">
+      <img src="/pixel-lobster.svg" alt="OpenClaw Mascot" width="220" height="220" />
+    </div>
+
+    <!-- 大标题 — 官方超大红色斜体衬线字体 -->
+    <h1 class="oc-hero__title"><em>OpenClaw</em></h1>
+
+    <!-- 大写副标题 -->
+    <p class="oc-hero__subtitle">THE AI THAT ACTUALLY DOES THINGS.</p>
+
+    <!-- 描述文字 -->
+    <p class="oc-hero__desc">
+      Clears your inbox, sends emails, manages your calendar, checks you in for flights.<br />
+      All from WhatsApp, Telegram, or any chat app you already use.
+    </p>
+
+    <!-- 公告横幅 -->
+    <a href="/getting-started/introduction/" class="oc-hero__banner">
+      <span class="oc-hero__banner-badge">NEW</span>
+      <span class="oc-hero__banner-text">OpenClaw 中文文档正式上线，附独家 CLI 速查手册</span>
+      <span class="oc-hero__banner-arrow">→</span>
+    </a>
+  </section>
+
+  <!-- 用户评价区 -->
+  <section class="oc-testimonials">
+    <div class="oc-testimonials__header">
+      <h2 class="oc-testimonials__title">
+        <span class="oc-testimonials__icon">❯</span>
+        <strong>What People Say</strong>
+      </h2>
+      <a href="https://github.com/openclaw/openclaw" class="oc-testimonials__viewall">
+        View all →
+      </a>
+    </div>
+
+    <!-- 评价卡片 — 水平滚动双行 -->
+    <div class="oc-testimonials__scroll">
+      <div class="oc-testimonials__row">
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #4a90d9, #357abd);">C</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"I'm literally on my phone in a telegram chat and it's communicating with codex cli on my computer creating detailed spec files while out..."</p>
+            <span class="oc-testimonials__author">@conradsagewiz</span>
+          </div>
+        </div>
+
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">L</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"I just backed out of my vibe cornered corner dark cave and am blown away by @openclaw. Amazing project, blasphemy tw: the crustacean..."</p>
+            <span class="oc-testimonials__author">@larus_ivar</span>
+          </div>
+        </div>
+
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #059669, #047857);">M</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"I've been saying for like six months that even if LLMs suddenly stopped improving, we could spend *years* discovering new transformative..."</p>
+            <span class="oc-testimonials__author">@markjaquith</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="oc-testimonials__row">
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #d97706, #b45309);">D</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"Now that we have @openclaw I don't really care which models will power Siri 🦞😊"</p>
+            <span class="oc-testimonials__author">@deepstereo_</span>
+          </div>
+        </div>
+
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">B</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"Catching fun vibes I haven't felt since getting into computers 30 years ago."</p>
+            <span class="oc-testimonials__author">@buddyhadry</span>
+          </div>
+        </div>
+
+        <div class="oc-testimonials__card">
+          <div class="oc-testimonials__avatar">
+            <div class="oc-testimonials__avatar-img" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">P</div>
+          </div>
+          <div class="oc-testimonials__content">
+            <p>"Feels like we're living in the future"</p>
+            <span class="oc-testimonials__author">@Philo01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* ===== 首页容器 ===== */
+  .oc-home {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  /* ===== 红色光晕背景 ===== */
+  .oc-home__glow {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 700px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(232, 68, 45, 0.18) 0%,
+      rgba(232, 68, 45, 0.08) 25%,
+      rgba(232, 68, 45, 0.03) 45%,
+      transparent 65%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== Hero 区域 ===== */
+  .oc-hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* ===== 吉祥物 Logo ===== */
+  .oc-hero__mascot {
+    margin-bottom: 1rem;
+  }
+
+  .oc-hero__mascot img {
+    width: 220px;
+    height: 220px;
+    filter: drop-shadow(0 0 60px rgba(232, 68, 45, 0.35))
+            drop-shadow(0 0 120px rgba(232, 68, 45, 0.15));
+    animation: mascot-float 6s ease-in-out infinite;
+  }
+
+  @keyframes mascot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ===== 大标题 — 超大红色渐变斜体衬线 ===== */
+  .oc-hero__title {
+    font-family: 'Georgia', 'Times New Roman', 'Noto Serif', serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0 0 0.6rem;
+    background: linear-gradient(
+      180deg,
+      #ff8a6a 0%,
+      #e8442d 50%,
+      #cc3519 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .oc-hero__title em {
+    font-style: italic;
+  }
+
+  /* ===== 大写副标题 ===== */
+  .oc-hero__subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e8442d;
+    margin: 0 0 2rem;
+  }
+
+  /* ===== 描述文字 ===== */
+  .oc-hero__desc {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #888;
+    margin: 0 auto 2.5rem;
+    max-width: 560px;
+  }
+
+  /* ===== 公告横幅 ===== */
+  .oc-hero__banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 9999px;
+    background: rgba(26, 26, 26, 0.6);
+    color: #c0c0c0;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  .oc-hero__banner:hover {
+    border-color: #e8442d;
+    background: rgba(232, 68, 45, 0.06);
+  }
+
+  .oc-hero__banner-badge {
+    display: inline-block;
+    padding: 0.2em 0.6em;
+    border-radius: 9999px;
+    background: #e8442d;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .oc-hero__banner-text {
+    color: #c0c0c0;
+  }
+
+  .oc-hero__banner-arrow {
+    color: #808080;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .oc-hero__banner:hover .oc-hero__banner-arrow {
+    color: #e8442d;
+    transform: translateX(2px);
+  }
+
+  /* ===== 用户评价区 ===== */
+  .oc-testimonials {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 0 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-inline: 2rem;
+  }
+
+  .oc-testimonials__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .oc-testimonials__title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #f0f0f0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .oc-testimonials__icon {
+    color: #e8442d;
+    font-size: 1rem;
+  }
+
+  .oc-testimonials__viewall {
+    color: #e8442d;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .oc-testimonials__viewall:hover {
+    opacity: 0.8;
+  }
+
+  /* 滚动容器 */
+  .oc-testimonials__scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    overflow: hidden;
+  }
+
+  .oc-testimonials__row {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .oc-testimonials__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 评价卡片 */
+  .oc-testimonials__card {
+    display: flex;
+    gap: 0.85rem;
+    min-width: 340px;
+    max-width: 380px;
+    flex-shrink: 0;
+    padding: 1rem 1.15rem;
+    background: rgba(18, 18, 18, 0.9);
+    border: 1px solid #222;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    transition: border-color 0.2s;
+  }
+
+  .oc-testimonials__card:hover {
+    border-color: #333;
+  }
+
+  .oc-testimonials__avatar-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .oc-testimonials__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .oc-testimonials__content p {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: #aaa;
+    margin: 0 0 0.5rem;
+  }
+
+  .oc-testimonials__author {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e8442d;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 640px) {
+    .oc-hero {
+      padding-top: 2rem;
+    }
+
+    .oc-hero__mascot img {
+      width: 150px;
+      height: 150px;
+    }
+
+    .oc-hero__title {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    .oc-hero__desc {
+      font-size: 0.95rem;
+      padding: 0 1rem;
+    }
+
+    .oc-hero__banner {
+      font-size: 0.8rem;
+      padding: 0.45rem 1rem;
+    }
+
+    .oc-testimonials {
+      padding-inline: 1rem;
+    }
+
+    .oc-testimonials__card {
+      min-width: 280px;
+    }
+
+    .oc-home__glow {
+      width: 500px;
+      height: 400px;
+    }
+  }
+</style>

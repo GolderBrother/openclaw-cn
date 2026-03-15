@@ -1,0 +1,76 @@
+---
+title: 斜杠命令大全
+description: OpenClaw 聊天中所有斜杠命令速查手册
+---
+
+import CommandTable from '/src/components/CommandTable.astro'
+
+# 斜杠命令速查手册
+
+在 WhatsApp / Telegram / Discord 等聊天渠道中，可以直接发送以下斜杠命令来快速控制 OpenClaw。
+
+:::tip
+斜杠命令无需 AI 理解，直接触发对应功能，响应更快。
+:::
+
+## 基础控制
+
+<CommandTable
+  caption="基础"
+  commands={[
+    { cmd: "/help", desc: "显示所有可用命令列表", flags: [], example: "" },
+    { cmd: "/start", desc: "开始新会话 / 唤醒助手", flags: [], example: "" },
+    { cmd: "/stop", desc: "暂停当前任务", flags: [], example: "" },
+    { cmd: "/status", desc: "查看助手当前状态", flags: [], example: "" },
+    { cmd: "/version", desc: "查看 OpenClaw 版本", flags: [], example: "" },
+  ]}
+/>
+
+## 会话与记忆
+
+<CommandTable
+  caption="会话 / 记忆"
+  commands={[
+    { cmd: "/clear", desc: "清除当前会话上下文", flags: [], example: "" },
+    { cmd: "/memory", desc: "查看保存的记忆列表", flags: [], example: "" },
+    { cmd: "/remember <内容>", desc: "手动保存一条记忆", flags: [], example: "/remember 我喜欢下午 3 点开会" },
+    { cmd: "/forget <内容>", desc: "删除一条记忆", flags: [], example: "" },
+  ]}
+/>
+
+## 任务控制
+
+<CommandTable
+  caption="任务"
+  commands={[
+    { cmd: "/do <任务描述>", desc: "立即执行一项任务", flags: [], example: "/do 检查我的收件箱" },
+    { cmd: "/schedule <时间> <任务>", desc: "定时执行任务", flags: [], example: "/schedule 明天早上 9 点 发送晨报" },
+    { cmd: "/cancel", desc: "取消当前正在执行的任务", flags: [], example: "" },
+    { cmd: "/tasks", desc: "查看定时任务列表", flags: [], example: "" },
+  ]}
+/>
+
+## 技能调用
+
+<CommandTable
+  caption="技能"
+  commands={[
+    { cmd: "/skills", desc: "列出已安装的技能", flags: [], example: "" },
+    { cmd: "/browser <URL>", desc: "打开浏览器访问指定网页", flags: [], example: "/browser https://example.com" },
+    { cmd: "/run <命令>", desc: "在本机执行 Bash 命令", flags: [], example: "/run ls ~/Downloads" },
+    { cmd: "/email", desc: "进入邮件助手模式", flags: [], example: "" },
+    { cmd: "/calendar", desc: "查看今日日程", flags: [], example: "" },
+  ]}
+/>
+
+## 系统设置
+
+<CommandTable
+  caption="设置"
+  commands={[
+    { cmd: "/model <名称>", desc: "切换使用的 AI 模型", flags: [], example: "/model gpt-4o" },
+    { cmd: "/language <lang>", desc: "切换回复语言", flags: [], example: "/language zh-CN" },
+    { cmd: "/mode <模式>", desc: "切换助手工作模式", flags: ["auto", "manual", "silent"], example: "/mode silent" },
+    { cmd: "/debug", desc: "开启 / 关闭调试模式", flags: [], example: "" },
+  ]}
+/>

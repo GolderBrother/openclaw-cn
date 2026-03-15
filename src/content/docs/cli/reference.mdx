@@ -1,0 +1,84 @@
+---
+title: CLI 命令大全
+description: OpenClaw 所有命令行命令速查手册
+---
+
+import CommandTable from '/src/components/CommandTable.astro'
+
+# CLI 命令速查手册
+
+> 完整的 OpenClaw 命令行参考，持续更新。
+
+## 服务管理
+
+<CommandTable
+  caption="服务控制"
+  commands={[
+    { cmd: "openclaw start", desc: "启动 OpenClaw 服务", flags: ["--port <n>", "--config <path>"], example: "openclaw start --port 3001" },
+    { cmd: "openclaw stop", desc: "停止正在运行的服务", flags: [], example: "" },
+    { cmd: "openclaw restart", desc: "重启服务", flags: ["--hard"], example: "" },
+    { cmd: "openclaw status", desc: "查看服务运行状态", flags: [], example: "" },
+    { cmd: "openclaw logs", desc: "查看服务日志", flags: ["--tail <n>", "--follow", "--level <debug|info|error>"], example: "openclaw logs --follow" },
+  ]}
+/>
+
+## 配置管理
+
+<CommandTable
+  caption="配置操作"
+  commands={[
+    { cmd: "openclaw config edit", desc: "用编辑器打开配置文件", flags: [], example: "" },
+    { cmd: "openclaw config get <key>", desc: "获取指定配置项的值", flags: [], example: "openclaw config get provider" },
+    { cmd: "openclaw config set <key> <val>", desc: "设置指定配置项", flags: [], example: "openclaw config set provider openai" },
+    { cmd: "openclaw config reset", desc: "重置为默认配置", flags: ["--confirm"], example: "" },
+  ]}
+/>
+
+## 渠道管理
+
+<CommandTable
+  caption="渠道（Channel）操作"
+  commands={[
+    { cmd: "openclaw channel list", desc: "列出所有已连接的渠道", flags: [], example: "" },
+    { cmd: "openclaw channel add <type>", desc: "添加新渠道（whatsapp/telegram/discord/slack）", flags: [], example: "openclaw channel add telegram" },
+    { cmd: "openclaw channel remove <id>", desc: "移除指定渠道", flags: [], example: "" },
+    { cmd: "openclaw channel pair", desc: "重新触发渠道配对流程", flags: [], example: "" },
+  ]}
+/>
+
+## 技能管理
+
+<CommandTable
+  caption="技能（Skill）操作"
+  commands={[
+    { cmd: "openclaw skill list", desc: "列出已安装的所有技能", flags: [], example: "" },
+    { cmd: "openclaw skill install <name>", desc: "从 ClawHub 安装技能", flags: [], example: "openclaw skill install browser" },
+    { cmd: "openclaw skill remove <name>", desc: "卸载指定技能", flags: [], example: "" },
+    { cmd: "openclaw skill update", desc: "更新所有已安装技能", flags: ["--name <name>"], example: "" },
+    { cmd: "openclaw skill create <name>", desc: "创建新技能脚手架", flags: [], example: "openclaw skill create my-skill" },
+  ]}
+/>
+
+## 记忆与会话
+
+<CommandTable
+  caption="记忆 / 会话操作"
+  commands={[
+    { cmd: "openclaw memory list", desc: "查看当前存储的所有记忆条目", flags: [], example: "" },
+    { cmd: "openclaw memory clear", desc: "清除所有记忆（不可逆）", flags: ["--confirm"], example: "" },
+    { cmd: "openclaw session list", desc: "列出历史会话", flags: ["--limit <n>"], example: "" },
+    { cmd: "openclaw session clear", desc: "清除会话历史", flags: [], example: "" },
+  ]}
+/>
+
+## 其他实用命令
+
+<CommandTable
+  caption="其他"
+  commands={[
+    { cmd: "openclaw update", desc: "将 OpenClaw 更新到最新版本", flags: [], example: "" },
+    { cmd: "openclaw doctor", desc: "诊断常见配置和运行问题", flags: [], example: "" },
+    { cmd: "openclaw --version", desc: "查看当前版本号", flags: ["-v"], example: "" },
+    { cmd: "openclaw --help", desc: "查看帮助信息", flags: ["-h"], example: "" },
+  ]}
+/>

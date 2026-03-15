@@ -1,0 +1,554 @@
+/* ============================================
+   OpenClaw 中文网 — 精确还原官方文档视觉风格
+   参考截图：docs.openclaw.ai（Mintlify 黑红配色）
+   ============================================ */
+
+/* ========== 全局颜色 Token ========== */
+:root[data-theme='dark'],
+:root {
+  /* 强调色 — 官方红橙 */
+  --sl-color-accent-low:  #2a1410;
+  --sl-color-accent:      #e8442d;
+  --sl-color-accent-high: #ff6b4a;
+
+  /* 背景 — 官方深黑色 */
+  --sl-color-bg:          #111111;
+  --sl-color-bg-nav:      #111111;
+  --sl-color-bg-sidebar:  #111111;
+
+  /* 分割线 — 官方细微的暗线 */
+  --sl-color-hairline:         #252525;
+  --sl-color-hairline-light:   #1e1e1e;
+  --sl-color-hairline-shade:   #1a1a1a;
+
+  /* 文字层级 */
+  --sl-color-white:       #f0f0f0;
+  --sl-color-gray-1:      #e0e0e0;
+  --sl-color-gray-2:      #b0b0b0;
+  --sl-color-gray-3:      #808080;
+  --sl-color-gray-4:      #505050;
+  --sl-color-gray-5:      #2a2a2a;
+  --sl-color-gray-6:      #1a1a1a;
+  --sl-color-black:       #000000;
+
+  /* 字体 */
+  --sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+             'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* 自定义变量 */
+  --oc-sidebar-active-bg: rgba(232, 68, 45, 0.12);
+  --oc-sidebar-active-border: #e8442d;
+  --oc-nav-active-border: #e8442d;
+  --oc-breadcrumb-color: #e8442d;
+  --oc-code-bg: #0d0d0d;
+  --oc-content-max-width: 720px;
+}
+
+[data-theme='light'] {
+  --sl-color-accent-low:  #fce8e2;
+  --sl-color-accent:      #cc3519;
+  --sl-color-accent-high: #8a1f08;
+
+  --sl-color-bg:         #ffffff;
+  --sl-color-bg-nav:     #ffffff;
+  --sl-color-bg-sidebar: #fafafa;
+
+  --sl-color-hairline:        #e8e8e8;
+  --sl-color-hairline-light:  #f0f0f0;
+  --sl-color-hairline-shade:  #ebebeb;
+
+  --sl-color-gray-6: #f5f5f5;
+  --sl-color-gray-5: #e8e8e8;
+
+  --oc-sidebar-active-bg: rgba(204, 53, 25, 0.08);
+  --oc-sidebar-active-border: #cc3519;
+  --oc-code-bg: #f5f5f5;
+}
+
+/* ========== 全局基础 ========== */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== 顶部导航栏 ========== */
+/* 整体导航栏 */
+header.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background: var(--sl-color-bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Logo 区 */
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* 顶部导航链接 — 官方截图风格：分类横排，当前项有底部白色下划线 */
+nav.sidebar-content > ul > li > details > summary,
+.top-level > li > a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sl-color-gray-2);
+}
+
+/* 搜索栏 — 官方风格 */
+site-search button {
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 8px !important;
+  background: var(--sl-color-gray-6) !important;
+  color: var(--sl-color-gray-3) !important;
+  transition: border-color 0.2s;
+}
+
+site-search button:hover {
+  border-color: var(--sl-color-gray-4) !important;
+}
+
+/* ========== 侧边栏 ========== */
+/* 侧边栏容器 */
+.sidebar-content {
+  border-right: 1px solid var(--sl-color-hairline);
+}
+
+/* 侧边栏分组标题 — 官方风格：白色粗体，不是灰色大写 */
+.sidebar-content .top-level > li > details > summary > div > span,
+starlight-menu-button + nav ul > li > details > summary span,
+.sidebar-content ul li details summary .group-label span,
+.sidebar-content summary .large {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--sl-color-white) !important;
+}
+
+/* 修正 Starlight sidebar 分组标题 */
+nav.sidebar-content summary span,
+.sidebar-content details > summary span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* 侧边栏普通链接 */
+.sidebar-content a {
+  border-radius: 0 !important;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-2);
+  transition: color 0.15s, background 0.15s;
+  padding: 0.35rem 0.75rem 0.35rem 0.85rem;
+  border-left: 2px solid transparent;
+  margin-left: 0;
+}
+
+.sidebar-content a:hover {
+  color: var(--sl-color-white);
+  background: rgba(255,255,255,0.03);
+}
+
+/* ★ 激活的侧边栏项 — 官方核心特征：左侧红色边框 + 红色文字 + 半透明红底 */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='true'] {
+  background: var(--oc-sidebar-active-bg) !important;
+  color: var(--oc-sidebar-active-border) !important;
+  font-weight: 600;
+  border-left: 2px solid var(--oc-sidebar-active-border) !important;
+  border-radius: 0 4px 4px 0 !important;
+}
+
+/* ========== 面包屑 — 官方红色面包屑 ========== */
+.sl-markdown-content .breadcrumb,
+.content-panel nav[aria-label="Breadcrumb"],
+nav[aria-label="Breadcrumb"] a,
+.sl-link-button[data-size='sm'],
+.content-panel > div > nav a {
+  color: var(--oc-breadcrumb-color);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Starlight 面包屑链接 */
+.breadcrumbs a,
+.breadcrumbs span {
+  color: var(--oc-breadcrumb-color) !important;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ========== 主内容区 ========== */
+.content-panel {
+  background: var(--sl-color-bg);
+}
+
+/* 内容正文 */
+.sl-markdown-content {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+/* 标题 — 白色粗体 */
+.sl-markdown-content h1 {
+  color: var(--sl-color-white);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+.sl-markdown-content h2 {
+  color: var(--sl-color-white);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-size: 1.5rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 2.5rem;
+}
+
+.sl-markdown-content h3 {
+  color: var(--sl-color-white);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+/* ========== 代码块 — 官方深色圆角风格 ========== */
+.expressive-code .frame {
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  background: var(--oc-code-bg) !important;
+}
+
+.expressive-code .frame .header {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid var(--sl-color-hairline) !important;
+}
+
+.expressive-code pre {
+  background: var(--oc-code-bg) !important;
+}
+
+/* 复制按钮 */
+.expressive-code .copy button {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 6px;
+  background: var(--sl-color-gray-6);
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.expressive-code .copy button:hover {
+  opacity: 1;
+}
+
+/* 行内代码 — 官方风格 */
+.sl-markdown-content :not(pre) > code {
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 5px;
+  padding: 0.15em 0.45em;
+  font-size: 0.85em;
+  color: var(--sl-color-accent-high);
+}
+
+/* ========== 右侧 TOC — "在此页面" ========== */
+starlight-toc nav > h2,
+.right-sidebar-panel h2 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+starlight-toc a {
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-3);
+  transition: color 0.15s;
+  padding: 0.2rem 0;
+}
+
+starlight-toc a:hover {
+  color: var(--sl-color-white);
+}
+
+/* TOC 当前项 — 红色 */
+starlight-toc a[aria-current='true'] {
+  color: var(--sl-color-accent) !important;
+  font-weight: 600;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background: var(--sl-color-gray-6) !important;
+  border: 1px solid var(--sl-color-hairline) !important;
+  border-radius: 10px !important;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--sl-color-accent) !important;
+  transform: translateY(-2px);
+}
+
+/* 卡片图标 — 红色 */
+.card .sl-flex svg,
+.card .icon {
+  color: var(--sl-color-accent) !important;
+}
+
+/* ========== Badge ========== */
+.sl-badge {
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.15em 0.6em;
+}
+
+/* ========== 链接 ========== */
+.sl-markdown-content a:not(.card a) {
+  color: var(--sl-color-accent-high);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.sl-markdown-content a:not(.card a):hover {
+  color: var(--sl-color-accent);
+  text-decoration: underline;
+}
+
+/* ========== Hero（首页）========== */
+/* 隐藏 Starlight 默认 Hero 区域 — 当页面有自定义 oc-home 组件时 */
+.hero:not(.oc-hero) {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 确保隐藏 Starlight 渲染的页面大标题 */
+h1[data-page-title],
+h1#_top:not(.oc-hero__title) {
+  display: none !important;
+}
+
+/* 首页内容区全宽 */
+html[data-has-hero] .sl-markdown-content {
+  max-width: 100%;
+  padding: 0;
+}
+
+html[data-has-hero] .content-panel {
+  padding: 0;
+  max-width: 100%;
+}
+
+/* 隐藏首页的编辑链接和翻页导航 */
+html[data-has-hero] .meta,
+html[data-has-hero] .pagination-links {
+  display: none !important;
+}
+
+/* 隐藏首页的 footer padding */
+html[data-has-hero] footer {
+  padding-top: 0;
+}
+
+/* Hero 按钮 — 用于非首页 */
+.hero .action.primary {
+  background: var(--sl-color-accent) !important;
+  border-color: var(--sl-color-accent) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.hero .action.primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ========== 命令速查表 ========== */
+.command-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.command-table th {
+  background: var(--sl-color-gray-6);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+  border-bottom: 2px solid var(--sl-color-accent);
+}
+
+.command-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  vertical-align: top;
+}
+
+.command-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.command-table code {
+  background: var(--oc-code-bg);
+  border: 1px solid var(--sl-color-hairline);
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  color: var(--sl-color-accent-high);
+  white-space: nowrap;
+}
+
+/* ========== Tabs 组件 ========== */
+starlight-tabs {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+starlight-tabs .tablist-wrapper {
+  background: var(--sl-color-gray-6);
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+starlight-tabs button[role='tab'] {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--sl-color-gray-3);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+starlight-tabs button[role='tab'][aria-selected='true'] {
+  color: var(--sl-color-accent) !important;
+  border-bottom-color: var(--sl-color-accent) !important;
+  font-weight: 600;
+}
+
+starlight-tabs button[role='tab']:hover {
+  color: var(--sl-color-white);
+}
+
+/* ========== Aside / 提示块 ========== */
+.starlight-aside {
+  border-radius: 8px;
+  border-left: 3px solid;
+  padding: 0.85rem 1rem;
+}
+
+.starlight-aside--tip {
+  border-color: var(--sl-color-accent);
+  background: rgba(232, 68, 45, 0.06);
+}
+
+/* ========== 列表样式 ========== */
+.sl-markdown-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+
+.sl-markdown-content ul li {
+  margin-bottom: 0.5em;
+  color: var(--sl-color-gray-1);
+}
+
+.sl-markdown-content ul li::marker {
+  color: var(--sl-color-gray-4);
+}
+
+/* 列表中的加粗链接 — 官方截图风格 */
+.sl-markdown-content li strong a,
+.sl-markdown-content li a strong {
+  color: var(--sl-color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-gray-4);
+  text-underline-offset: 2px;
+}
+
+.sl-markdown-content li strong a:hover,
+.sl-markdown-content li a strong:hover {
+  text-decoration-color: var(--sl-color-accent);
+}
+
+/* ========== 翻页导航 ========== */
+.pagination-links a {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s;
+}
+
+.pagination-links a:hover {
+  border-color: var(--sl-color-accent);
+}
+
+/* ========== 滚动条 ========== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--sl-color-gray-5);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--sl-color-gray-4); }
+
+/* ========== 选中文字 ========== */
+::selection {
+  background: rgba(232, 68, 45, 0.3);
+  color: var(--sl-color-white);
+}
+
+/* ========== 页面底部编辑链接 ========== */
+.sl-markdown-content + .meta-container a,
+a[href*="edit/main"] {
+  color: var(--sl-color-gray-3);
+  font-size: 0.82rem;
+  transition: color 0.15s;
+}
+
+.sl-markdown-content + .meta-container a:hover,
+a[href*="edit/main"]:hover {
+  color: var(--sl-color-accent);
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 72rem) {
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem) !important;
+  }
+  
+  .hero::before {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 50rem) {
+  .hero {
+    padding-block: 3rem 2rem;
+  }
+  
+  .hero .tagline {
+    font-size: 1rem;
+  }
+}
